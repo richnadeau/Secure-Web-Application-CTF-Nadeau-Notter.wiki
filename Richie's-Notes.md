@@ -24,4 +24,8 @@ This will by pass any permissions as the last part (' or '1'='1`) is true and wi
 
 ### #4 - [Insecure Design](https://owasp.org/Top10/A04_2021-Insecure_Design/) 
 
+This is a new category for 2021 which I think a lot of people do not really think about personally. This category is less technical and more about the design or architecture of an application or feature. Do not be confused with insecure implementation as that is what most of the other categories fall under. A secure design can still have implementation defects which make that secure design vulnerable, but because it has a secure design it may be harder for a less technical person to be able to exploit it. On the other hand, an insecure design cannot be fixed even by perfect implementation because the needed security controls were never even created to defend against some attacks allowing it to be exploited easier.
+
+To prevent insecure designs, 
+
 ### #10 - [Server Side Request Forgery](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/)
