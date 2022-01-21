@@ -24,4 +24,4 @@ This will by pass any permissions as the last part (' or '1'='1`) is true and wi
 
 ### #4 - [Insecure Design](https://owasp.org/Top10/A04_2021-Insecure_Design/) 
 
-### #10 [Server Side Request Forgery](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/)
+### #10 - [Server Side Request Forgery](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/)
