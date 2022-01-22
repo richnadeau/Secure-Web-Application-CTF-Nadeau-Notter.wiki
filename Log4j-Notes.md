@@ -1,13 +1,24 @@
-## Log4j
+# Log4j
+## Information
 ### What it is
-Apache’s Log4j software library versions 2.0-beta9 to 2.14.1. Used to log security and performance information.
+Apache’s Log4j software library used to log security and performance information.
 
 ### The Exploit
-Exploitation of Remote Code Execution (RCE)
+Exploitation of Remote Code Execution (RCE) in versions 2.0-beta9 to 2.14.1.
 [CVE-2021-44228](https://nvd.nist.gov/vuln/detail/CVE-2021-44228)
 
 ### The Fix
 Upgrade to Log4j 2.17.1 (Java 8), 2.12.4 (Java 7) and 2.3.2 (Java 6). Review https://logging.apache.org/log4j/2.x/security.html for mitigation and more information.
 
+## CTF Scenario
+* Install outdated version of log4j (versions 2.0-beta9 to 2.14.1.) on web server with exposed port
+  * Sample website can be found here: https://github.com/cyberxml/log4j-poc
+* Avenue of attack
+  * Netcat Listener
+  * Python Web Server
+  * Exploit code
+  * Execute
+
 ## Work Cited
 Apache Log4j Vulnerability Guidance - Cybersecurity & Infrastructure Security Agency. https://www.cisa.gov/uscert/apache-log4j-vulnerability-guidance.  Accessed 22 Jan. 2022.
+Log4j: How to Exploit and Test this Critical Vulnerability - Raxis.com. https://raxis.com/blog/log4j-exploit. Accessed 22 Jan. 2022.
