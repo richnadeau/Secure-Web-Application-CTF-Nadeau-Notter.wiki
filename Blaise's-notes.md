@@ -25,7 +25,17 @@ An attacker simply forces browses to target URLs. Admin rights are required for 
 If an unauthenticated user can access either page, it's a flaw. If a non-admin can access the admin page, this is a flaw.
 
 
-### #5 -[Security Misconfigurations](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
+### #5 - [Security Misconfigurations](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
+This topic encompasses all application configurations. This includes: Failure in security hardening, improper permissions, default accounts and passwords are left enabled, error handling reveals too much information, information is not transmitted securely, unnecessary features are enabled, and software is left outdated.
+
+To prevent security configurations, an automated and repeatable security hardening process should be implemented. Do not install unnecessary features and frameworks or remove them. Configurations should be reviewed and updated regularly, including an automated process to verify the efficiency of configurations. 
+
+**Scenarios**
+* The application server comes with sample applications not removed from the production server. These sample applications have known security flaws attackers use to compromise the server. Suppose one of these applications is the admin console, and default accounts weren't changed. In that case, the attacker logs in with default passwords and takes over.
+* Directory listing is not disabled on the server. An attacker discovers they can simply list directories. The attacker finds and downloads the compiled Java classes, which they decompile and reverse engineer to view the code. The attacker then finds a severe access control flaw in the application.
+
+* The application server's configuration allows detailed error messages, e.g., stack traces, to be returned to users. This potentially exposes sensitive information or underlying flaws such as component versions that are known to be vulnerable.
+* A cloud service provider (CSP) has default sharing permissions open to the Internet by other CSP users. This allows sensitive data stored within cloud storage to be accessed.
 
 ### #6 - [Vulnerable and Outdated Components ](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/)
 This category covers all components which are not upgraded to their latest release version. This includes all components server-side, client-side, those you directly use, and even dependencies: Operating Systems, web or sever applications, database management systems, applications, APIs, runtime environments, and libraries. It is important to know the versions of all these components and that they are upgraded to their latest versions to patch certain egregious exploits.  
