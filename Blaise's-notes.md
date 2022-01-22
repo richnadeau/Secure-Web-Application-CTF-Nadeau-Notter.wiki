@@ -1,5 +1,5 @@
 ## OWASP Top 10
-### 6. [Vulnerable and Outdated Components ](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/)
+### #6 - [Vulnerable and Outdated Components ](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/)
 This category covers all components which are not upgraded to their latest release version. This includes all components server-side, client-side, those you directly use, and even dependencies: Operating Systems, web or sever applications, database management systems, applications, APIs, runtime environments, and libraries. It is important to know the versions of all these components and that they are upgraded to their latest versions to patch certain egregious exploits.  
 
 
