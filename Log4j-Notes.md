@@ -1,5 +1,5 @@
 ## Log4j
-### What is it
+### What it is
 Apache’s Log4j software library versions 2.0-beta9 to 2.14.1. Used to log security and performance information.
 
 ### The Exploit
