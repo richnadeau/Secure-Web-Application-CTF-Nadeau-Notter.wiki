@@ -52,3 +52,11 @@ Components typically run with the same privileges as the application itself, so 
    * While the internet of things (IoT) is frequently difficult or impossible to patch, the importance of patching them can be great (e.g., biomedical devices).
 
 There are automated tools to help attackers find unpatched or misconfigured systems. For example, the Shodan IoT search engine can help you find devices that still suffer from Heartbleed vulnerability patched in April 2014.
+
+## Work Cited
+* A01 Broken Access Control - https://owasp.org/Top10/A01_2021-Broken_Access_Control/
+* A05 Security Misconfiguration - https://owasp.org/Top10/A05_2021-Security_Misconfiguration/
+* A06 Vulnerable and Outdated Components - https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/
+
+
+
