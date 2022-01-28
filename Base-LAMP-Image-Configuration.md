@@ -39,3 +39,17 @@ If it does not work, follow these trouble shooting steps:
 Now try and redo the `mysql_secure_installation` step like we did before and it will work now. Also don't forget to enable the mysql service
 
 `sudo systemctl enable mysql`
+
+Lastly, we will install php onto this base image. 
+
+`sudo apt install php libapache2-mod-php php-mysql`
+
+Before logging out, make sure apache and and MySQL are actively running using `systemctl status`. You should expect results like the ones below.
+
+![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/apache-status.JPG?raw=true)
+
+![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/mysql-status.JPG?raw=true)
+
+Now, shutdown you Ubuntu instance using `shutdown` and return back to VCenter. We will now take the base snapshot of the machine once it is completely shutdown.
+
+
