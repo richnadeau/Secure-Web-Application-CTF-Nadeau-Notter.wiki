@@ -50,7 +50,7 @@ Before logging out, make sure apache and and MySQL are actively running using `s
 
 ![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/mysql-status.JPG?raw=true)
 
-Now, shutdown you Ubuntu instance using `shutdown` and return back to VCenter. We will now take the base snapshot of the machine once it is completely shutdown.
+Now, shutdown your Ubuntu instance using `shutdown` and return back to VCenter. We will now take the base snapshot of the machine once it is completely shutdown.
 
 NOTE: Please remember to remove ISO file from the VM's virtual CD Drive before snapshotting to save space.
 
