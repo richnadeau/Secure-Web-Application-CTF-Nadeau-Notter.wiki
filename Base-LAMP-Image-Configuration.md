@@ -52,4 +52,13 @@ Before logging out, make sure apache and and MySQL are actively running using `s
 
 Now, shutdown you Ubuntu instance using `shutdown` and return back to VCenter. We will now take the base snapshot of the machine once it is completely shutdown.
 
+NOTE: Please remember to remove ISO file from the VM's virtual CD Drive before snapshotting to save space.
+
+To do this go to the VM you were working on, right-click it, hover over snapshots, then Take Snapshot...
+
+![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/base-snapshot.JPG?raw=true)
+
+Name it "Base" or something similar, then take the snapshot.
+
+Now when we are configuring this box, we will be able to have a reset point if we mess up the configuration in any way. For future boxes, we will have this snapshot as a starting point too so we don't have to go through this process whenever we want to test out configuring a new vulnerability.
 
