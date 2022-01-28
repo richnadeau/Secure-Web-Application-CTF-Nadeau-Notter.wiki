@@ -56,7 +56,7 @@ NOTE: Please remember to remove ISO file from the VM's virtual CD Drive before s
 
 To do this go to the VM you were working on, right-click it, hover over snapshots, then Take Snapshot...
 
-![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/base-snapshot.JPG?raw=true)
+![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/Base-Snapshot.JPG?raw=true)
 
 Name it "Base" or something similar, then take the snapshot.
 
