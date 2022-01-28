@@ -12,3 +12,8 @@ After that is done. We can install apache and make sure it starts on start up.
 
 Next, we will install the MySQL server part of the base image.
 
+`sudo apt install mysql-server`
+
+Then we have to do secure installation to set the root password.
+
+`sudo mysql_secure_installation`
