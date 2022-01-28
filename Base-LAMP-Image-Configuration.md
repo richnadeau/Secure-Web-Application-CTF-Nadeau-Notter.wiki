@@ -10,4 +10,5 @@ After that is done. We can install apache and make sure it starts on start up.
 
 `sudo systemctl enable apache2`
 
-Next, we will install the SQL part of the base image
+Next, we will install the MySQL server part of the base image.
+
