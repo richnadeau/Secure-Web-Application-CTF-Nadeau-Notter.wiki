@@ -17,7 +17,7 @@ git clone https://github.com/christophetd/log4shell-vulnerable-app
 ### Setup the log4j website
 ```
 cd log4shell-vulnerable-app
-docker run --name vulnerable-app --rm -p 8080:8080 ghcr.io/christophetd/log4shell-vulnerable-app
+sudo docker run --name vulnerable-app --rm -p 8080:8080 ghcr.io/christophetd/log4shell-vulnerable-app
 ```
 
 
