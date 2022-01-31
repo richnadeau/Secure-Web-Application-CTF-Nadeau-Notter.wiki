@@ -22,6 +22,8 @@ sudo docker run --name vulnerable-app --rm -p 8080:8080 ghcr.io/christophetd/log
 ```
 You should now be able to connect to this webpage from your kali box with this address `http://address_of_machine:8080/`
 
+This will print an error message. That is because there is currently nothing running through it.
+
 SSH into the Kali box and build the docker file:
 ```
 docker build . -t vulnerable-app
