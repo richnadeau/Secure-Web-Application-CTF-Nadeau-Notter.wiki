@@ -24,7 +24,8 @@ sudo docker run --name vulnerable-app --rm -p 8080:8080 ghcr.io/christophetd/log
 
 ```
 docker build . -t vulnerable-app
-docker run -p 8080:8080 --name vulnerable-app --rm vulnerable-app```
+docker run -p 8080:8080 --name vulnerable-app --rm vulnerable-app
+```
 
 ## Worked Cited
 https://github.com/christophetd/log4shell-vulnerable-app
