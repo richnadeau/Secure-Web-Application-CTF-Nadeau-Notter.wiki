@@ -20,8 +20,9 @@ git clone https://github.com/christophetd/log4shell-vulnerable-app
 cd log4shell-vulnerable-app
 sudo docker run --name vulnerable-app --rm -p 8080:8080 ghcr.io/christophetd/log4shell-vulnerable-app
 ```
+You should now be able to connect to this webpage from your kali box with this address `http://address_of_machine:8080/`
 
-
+SSH into the Kali box and build the docker file:
 ```
 docker build . -t vulnerable-app
 docker run -p 8080:8080 --name vulnerable-app --rm vulnerable-app
