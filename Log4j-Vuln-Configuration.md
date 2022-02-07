@@ -24,7 +24,10 @@ You should now be able to connect to this webpage from your kali box with this a
 
 This will print an error message. That is because there is currently nothing running through it.
 
-SSH into the Kali box and build the docker file:
+**NOTE:** This Below part before the exploitation steps is another way to set up the vulnerable box.
+
+Build the docker file so that your target server can be vulnerable to Log4J:
+
 ```
 docker build . -t vulnerable-app
 docker run -p 8080:8080 --name vulnerable-app --rm vulnerable-app
