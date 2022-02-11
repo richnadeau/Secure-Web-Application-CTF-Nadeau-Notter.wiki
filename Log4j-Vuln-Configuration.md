@@ -65,7 +65,7 @@ https://www.base64encode.org/
 
 Below is a screenshot of a successful exploitation of Log4J.
 
-![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/Log4J/Exploit.JPG?raw=true)
+![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/Log4J/Working-Exploit.JPG?raw=true)
 
 ## Worked Cited
 https://github.com/christophetd/log4shell-vulnerable-app
