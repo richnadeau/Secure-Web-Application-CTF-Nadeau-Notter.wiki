@@ -67,3 +67,5 @@ Below is a screenshot of a successful exploitation of Log4J.
 
 ## Worked Cited
 https://github.com/christophetd/log4shell-vulnerable-app
+
+https://shadowslayerqwerty.medium.com/creating-a-netcat-reverse-shell-without-e-89b45134de99 (Reverse Shell working with NC being weird)
