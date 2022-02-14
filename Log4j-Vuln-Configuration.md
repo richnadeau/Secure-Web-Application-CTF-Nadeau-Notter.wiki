@@ -29,8 +29,8 @@ curl -O https://mirror.kiu.ac.ug/apache/tomcat/tomcat-9/v9.0.58/bin/apache-tomca
 Extract the download to the `/opt/tomcat/` directory
 ```
 sudo mkdir /opt/tomcat
-tar -xf apache-tomcat-9.0.45.tar.gz
-sudo mv apache-tomcat-9.0.45 /opt/tomcat/
+tar -xf apache-tomcat-9.0.58.tar.gz
+sudo mv apache-tomcat-9.0.58 /opt/tomcat/
 ```
 
 Give the Tomcat user and group the proper permissions and set the shell scripts:
