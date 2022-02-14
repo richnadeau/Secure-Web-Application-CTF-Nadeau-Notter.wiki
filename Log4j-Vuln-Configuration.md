@@ -55,9 +55,9 @@ User=tomcat
 Group=tomcat
 Environment="JAVA_HOME=/usr/lib/jvm/default-java"
 Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
-Environment="CATALINA_BASE=/opt/tomcat/latest"
-Environment="CATALINA_HOME=/opt/tomcat/latest"
-Environment="CATALINA_PID=/opt/tomcat/latest/temp/tomcat.pid"
+Environment="CATALINA_BASE=/opt/tomcat/apache-tomcat-9.0.58"
+Environment="CATALINA_HOME=/opt/tomcat/apache-tomcat-9.0.58"
+Environment="CATALINA_PID=/opt/tomcat/apache-tomcat-9.0.58/temp/tomcat.pid"
 Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
 ExecStart=/opt/tomcat/latest/bin/startup.sh
 ExecStop=/opt/tomcat/latest/bin/shutdown.sh
