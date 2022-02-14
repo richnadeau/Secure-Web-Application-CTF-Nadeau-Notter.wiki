@@ -15,7 +15,7 @@ Upgrade to Log4j 2.17.1 (Java 8), 2.12.4 (Java 7) and 2.3.2 (Java 6). Review htt
   * Sample website can be found here: https://github.com/cyberxml/log4j-poc
 * Avenue of attack
   * Netcat Listener
-  * Python Web Server
+  * Malicious LDAP/Web Server
   * Exploit code
   * Execute
 
