@@ -30,6 +30,63 @@ Extract the download to the `/opt/tomcat/` directory
 ```
 sudo mkdir /opt/tomcat
 tar -xf apache-tomcat-9.0.45.tar.gz
+sudo mv apache-tomcat-9.0.45 /opt/tomcat/
+```
+
+Give the Tomcat user and group the proper permissions and set the shell scripts:
+```
+sudo chown -R tomcat: /opt/tomcat
+sudo sh -c 'chmod +x /opt/tomcat/latest/bin/*.sh'
+```
+
+Now we need to set up the unit file so that Tomcat runs as a service:
+```
+sudo nano /etc/systemd/system/tomcat.service
+```
+
+And paste this configuration:
+```
+[Unit]
+Description=Tomcat 9.0 servlet container
+After=network.target
+[Service]
+Type=forking
+User=tomcat
+Group=tomcat
+Environment="JAVA_HOME=/usr/lib/jvm/default-java"
+Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
+Environment="CATALINA_BASE=/opt/tomcat/latest"
+Environment="CATALINA_HOME=/opt/tomcat/latest"
+Environment="CATALINA_PID=/opt/tomcat/latest/temp/tomcat.pid"
+Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
+ExecStart=/opt/tomcat/latest/bin/startup.sh
+ExecStop=/opt/tomcat/latest/bin/shutdown.sh
+[Install]
+WantedBy=multi-user.target
+```
+
+### Turning on the Server:
+```
+sudo systemctl daemon-reload
+sudo systemctl start tomcat
+sudo systemctl status tomcat
+```
+
+Assuming the Tomcat server is up and running, we can now add the management interface!
+```
+sudo nano /opt/tomcat/latest/conf/tomcat-users.xml
+```
+
+Add this code at the bottom of the file:
+```
+ <role rolename="admin-gui"/>
+ <role rolename="manager-gui"/>
+ <user username="admin" password="admin_password" roles="admin-gui,manager-gui"/>
+</tomcat-users>
+```
+
+This should give the new user access to the web interface after a restart at `http://ip-address:8080/manager/html.`
+
 
 ## Exploitation
 ### Exploitation Steps
