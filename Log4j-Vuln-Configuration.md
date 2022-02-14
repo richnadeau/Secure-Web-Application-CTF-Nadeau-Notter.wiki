@@ -36,7 +36,7 @@ sudo mv apache-tomcat-9.0.58 /opt/tomcat/
 Give the Tomcat user and group the proper permissions and set the shell scripts:
 ```
 sudo chown -R tomcat: /opt/tomcat
-sudo sh -c 'chmod +x /opt/tomcat/latest/bin/*.sh'
+sudo sh -c 'chmod +x /opt/tomcat/apache-tomcat-9.0.58/bin/*.sh'
 ```
 
 Now we need to set up the unit file so that Tomcat runs as a service:
