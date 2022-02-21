@@ -97,6 +97,8 @@ cd /usr/local/
 Download log4j
 ```
 sudo wget https://archive.apache.org/dist/logging/log4j/2.12.2/apache-log4j-2.12.2-bin.tar.gz
+gunzip apache-log4j-2.12.2-bin.tar.gz
+tar -xvf apache-log4j-2.12.2-bin.tar
 ```
 
 
