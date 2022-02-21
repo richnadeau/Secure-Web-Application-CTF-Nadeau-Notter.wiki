@@ -74,7 +74,7 @@ sudo systemctl status tomcat
 
 Assuming the Tomcat server is up and running, we can now add the management interface!
 ```
-sudo nano /opt/tomcat/latest/conf/tomcat-users.xml
+sudo nano /opt/tomcat/apache-tomcat-9.0.58/conf/tomcat-users.xml
 ```
 
 Add this code at the bottom of the file:
