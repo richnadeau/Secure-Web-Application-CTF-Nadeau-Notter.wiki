@@ -87,6 +87,20 @@ Add this code at the bottom of the file:
 
 This should give the new user access to the web interface after a restart at `http://ip-address:8080/manager/html.`
 
+### Installing Vulnerable Log4j!
+
+Navigate to the `/usr/local/` directory
+```
+cd /usr/local/
+```
+
+Download log4j
+```
+sudo wget https://archive.apache.org/dist/logging/log4j/2.12.2/apache-log4j-2.12.2-bin.tar.gz
+```
+
+
+
 
 ## Exploitation
 ### Exploitation Steps
