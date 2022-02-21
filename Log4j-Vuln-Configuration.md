@@ -59,8 +59,8 @@ Environment="CATALINA_BASE=/opt/tomcat/apache-tomcat-9.0.58"
 Environment="CATALINA_HOME=/opt/tomcat/apache-tomcat-9.0.58"
 Environment="CATALINA_PID=/opt/tomcat/apache-tomcat-9.0.58/temp/tomcat.pid"
 Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
-ExecStart=/opt/tomcat/apache-tomcat-9.0.58"/bin/startup.sh
-ExecStop=/opt/tomcat/apache-tomcat-9.0.58"/bin/shutdown.sh
+ExecStart=/opt/tomcat/apache-tomcat-9.0.58/bin/startup.sh
+ExecStop=/opt/tomcat/apache-tomcat-9.0.58/bin/shutdown.sh
 [Install]
 WantedBy=multi-user.target
 ```
