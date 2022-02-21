@@ -146,13 +146,23 @@ log4j.logger.org.apache.catalina.core.ContainerBase.[Catalina].[localhost].[/hos
   INFO, HOST-MANAGER
 ```
 
-Download log4j
+**Download log4j** 
 ```
+cd /home
 sudo wget https://archive.apache.org/dist/logging/log4j/2.12.2/apache-log4j-2.12.2-bin.tar.gz
 gunzip apache-log4j-2.12.2-bin.tar.gz
 tar -xvf apache-log4j-2.12.2-bin.tar
 ```
 
+Configuring Tomcat to use log4j
+```
+cp /home/apache-log4j-2.12.2-bin/log4j2-api-2.17.1.jar /opt/tomcat/apache-tomcat-9.0.58/lib
+cp /home/apache-log4j-2.12.2-bin/log4j2-core-2.17.1.jar /opt/tomcat/apache-tomcat-9.0.58/lib
+cp /home/apache-log4j-2.12.2-bin/log4j2-appserver-2.17 /opt/tomcat/apache-tomcat-9.0.58/lib
+cp /opt/tomcat/apache-tomcat-9.0.58/bin/tomcat-juli.jar /opt/tomcat/apache-tomcat-9.0.58/lib
+mv /opt/tomcat/apache-tomcat-9.0.58/conf/logging.properties  /opt/tomcat/apache-tomcat-9.0.58/conf/logging.properties.bak
+systemctl restart tomcat
+```
 
 
 
