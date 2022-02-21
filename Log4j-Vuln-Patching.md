@@ -2,3 +2,11 @@
 Upgrade to Log4j 2.17.1 (Java 8), 2.12.4 (Java 7) and 2.3.2 (Java 6). Review https://logging.apache.org/log4j/2.x/security.html for mitigation and more information.
 
 `sudo ln -s /opt/tomcat/apache-tomcat-9.0.45 /opt/tomcat/latest`?
+
+
+****
+
+
+```
+wget https://raw.githubusercontent.com/rubo77/log4j_checker_beta/main/log4j_checker_beta.sh -q -O - | bash 
+```
