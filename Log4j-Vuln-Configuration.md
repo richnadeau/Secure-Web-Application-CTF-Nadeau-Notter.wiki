@@ -159,7 +159,8 @@ Configuring Tomcat to use log4j
 cp /home/apache-log4j-2.12.2-bin/log4j2-api-2.17.1.jar /opt/tomcat/apache-tomcat-9.0.58/lib
 cp /home/apache-log4j-2.12.2-bin/log4j2-core-2.17.1.jar /opt/tomcat/apache-tomcat-9.0.58/lib
 cp /home/apache-log4j-2.12.2-bin/log4j2-appserver-2.17 /opt/tomcat/apache-tomcat-9.0.58/lib
-cp /opt/tomcat/apache-tomcat-9.0.58/bin/tomcat-juli.jar /opt/tomcat/apache-tomcat-9.0.58/lib
+cd /opt/tomcat/apache-tomcat-9.0.58/lib
+wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.0.53/bin/extras/tomcat-juli-adapters.jar
 mv /opt/tomcat/apache-tomcat-9.0.58/conf/logging.properties  /opt/tomcat/apache-tomcat-9.0.58/conf/logging.properties.bak
 systemctl restart tomcat
 ```
