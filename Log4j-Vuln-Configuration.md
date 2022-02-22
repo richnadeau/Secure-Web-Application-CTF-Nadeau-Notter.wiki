@@ -156,8 +156,8 @@ tar -xvf apache-log4j-2.11.1-bin.tar
 
 Configuring Tomcat to use log4j
 ```
-cp /home/apache-log4j-2.11.1-bin/log4j2-api-2.17.1.jar /opt/tomcat/apache-tomcat-8.0.53/lib
-cp /home/apache-log4j-2.11.2-bin/log4j2-core-2.17.1.jar /opt/tomcat/apache-tomcat-8.0.53/lib
+cp /home/apache-log4j-2.11.1-bin/log4j2-api-2.11.1.jar /opt/tomcat/apache-tomcat-8.0.53/lib
+cp /home/apache-log4j-2.11.2-bin/log4j2-core-2.11.1.jar /opt/tomcat/apache-tomcat-8.0.53/lib
 cp /home/apache-log4j-2.11.2-bin/log4j2-appserver-2.17 /opt/tomcat/apache-tomcat-8.0.53/lib
 cd /opt/tomcat/apache-tomcat-9.0.58/bin
 rm tomcat-juli.jar
