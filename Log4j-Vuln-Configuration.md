@@ -18,7 +18,7 @@ A user is needed to run the tomcat service. For that, run the following command:
 Now we can begin installing Tomcat:
 ```
 cd /tmp
-wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.0.53/bin/apache-tomcat-8.0.53.tar.gz
+wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.3/bin/apache-tomcat-8.5.3.tar.gz
 ```
 
 Alternatively, you can curl the website:
