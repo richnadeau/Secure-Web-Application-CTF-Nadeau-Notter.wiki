@@ -18,12 +18,12 @@ A user is needed to run the tomcat service. For that, run the following command:
 Now we can begin installing Tomcat:
 ```
 cd /tmp
-wget https://mirror.kiu.ac.ug/apache/tomcat/tomcat-9/v9.0.58/bin/apache-tomcat-9.0.58.tar.gz
+wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.0.53/bin/apache-tomcat-8.0.53.tar.gz
 ```
 
 Alternatively, you can curl the website:
 ```
-curl -O https://mirror.kiu.ac.ug/apache/tomcat/tomcat-9/v9.0.58/bin/apache-tomcat-9.0.58.tar.gz
+curl -O https://archive.apache.org/dist/tomcat/tomcat-8/v8.0.53/bin/apache-tomcat-8.0.53.tar.gz
 ```
 
 Extract the download to the `/opt/tomcat/` directory
