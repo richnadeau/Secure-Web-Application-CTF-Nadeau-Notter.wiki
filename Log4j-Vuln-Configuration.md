@@ -1,5 +1,5 @@
 ## Docker Sever go here
-https://www.oracle.com/java/technologies/javase/javase8-archive-downloads.html#license-lightbox
+Download Java SE Development kit 8u20 from: https://www.oracle.com/java/technologies/javase/javase8-archive-downloads.html#license-lightbox
 
 ## Configuration with Vulnerable Tomcat Server
 ### Installing Java
