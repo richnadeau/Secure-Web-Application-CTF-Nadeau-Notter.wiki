@@ -1,3 +1,6 @@
+## Docker Sever go here
+https://www.oracle.com/java/technologies/javase/javase8-archive-downloads.html#license-lightbox
+
 ## Configuration with Vulnerable Tomcat Server
 ### Installing Java
 Begin by installing the default Java applications. 
