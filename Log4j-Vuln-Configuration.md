@@ -23,20 +23,20 @@ wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.0.53/bin/apache-tomcat-8
 
 Alternatively, you can curl the website:
 ```
-curl -O https://archive.apache.org/dist/tomcat/tomcat-8/v8.0.53/bin/apache-tomcat-8.0.53.tar.gz
+curl -O https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.3/bin/apache-tomcat-8.5.3.tar.gz
 ```
 
 Extract the download to the `/opt/tomcat/` directory
 ```
 sudo mkdir /opt/tomcat
-tar -xf apache-tomcat-8.0.53.tar.gz
-sudo mv apache-tomcat-8.0.53 /opt/tomcat/
+tar -xf apache-tomcat-8.5.3.tar.gz
+sudo mv apache-tomcat-8.5.3 /opt/tomcat/
 ```
 
 Give the Tomcat user and group the proper permissions and set the shell scripts:
 ```
 sudo chown -R tomcat: /opt/tomcat
-sudo sh -c 'chmod +x /opt/tomcat/apache-tomcat-8.0.53/bin/*.sh'
+sudo sh -c 'chmod +x /opt/tomcat/apache-tomcat-8.5.3/bin/*.sh'
 ```
 
 Now we need to set up the unit file so that Tomcat runs as a service:
@@ -47,7 +47,7 @@ sudo nano /etc/systemd/system/tomcat.service
 And paste this configuration:
 ```
 [Unit]
-Description=Tomcat 9.0 servlet container
+Description=Tomcat 8.0 servlet container
 After=network.target
 [Service]
 Type=forking
@@ -55,12 +55,12 @@ User=tomcat
 Group=tomcat
 Environment="JAVA_HOME=/usr/lib/jvm/default-java"
 Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
-Environment="CATALINA_BASE=/opt/tomcat/apache-tomcat-8.0.53"
-Environment="CATALINA_HOME=/opt/tomcat/apache-tomcat-8.0.53"
-Environment="CATALINA_PID=/opt/tomcat/apache-tomcat-8.0.53/temp/tomcat.pid"
+Environment="CATALINA_BASE=/opt/tomcat/apache-tomcat-8.5.3"
+Environment="CATALINA_HOME=/opt/tomcat/apache-tomcat-8.5.3"
+Environment="CATALINA_PID=/opt/tomcat/apache-tomcat-8.5.3/temp/tomcat.pid"
 Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
-ExecStart=/opt/tomcat/apache-tomcat-8.0.53/bin/startup.sh
-ExecStop=/opt/tomcat/apache-tomcat-8.0.53/bin/shutdown.sh
+ExecStart=/opt/tomcat/apache-tomcat-8.5.3/bin/startup.sh
+ExecStop=/opt/tomcat/apache-tomcat-8.5.3/bin/shutdown.sh
 [Install]
 WantedBy=multi-user.target
 ```
@@ -74,7 +74,7 @@ sudo systemctl status tomcat
 
 Assuming the Tomcat server is up and running, we can now add the management interface!
 ```
-sudo nano /opt/tomcat/apache-tomcat-8.0.53/conf/tomcat-users.xml
+sudo nano /opt/tomcat/apache-tomcat-8.5.3/conf/tomcat-users.xml
 ```
 
 Add this code at the bottom of the file:
@@ -92,7 +92,7 @@ This should give the new user access to the web interface after a restart at `ht
 Start by navigating to the CATALINA_BASE libraries directory!
 ```
 sudo -i
-cd /opt/tomcat/apache-tomcat-8.0.53/lib
+cd /opt/tomcat/apache-tomcat-8.5.3/lib
 ```
 
 Now create the `log4j.properties` file with the following contents:
