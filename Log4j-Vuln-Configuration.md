@@ -149,7 +149,7 @@ log4j.logger.org.apache.catalina.core.ContainerBase.[Catalina].[localhost].[/hos
 **Download log4j** 
 ```
 cd /home
-sudo wget https://archive.apache.org/dist/logging/log4j/2.12.2/apache-log4j-2.12.2-bin.tar.gz
+sudo wget https://archive.apache.org/dist/logging/log4j/2.11.1/apache-log4j-2.11.1-bin.tar.gz
 gunzip apache-log4j-2.12.2-bin.tar.gz
 tar -xvf apache-log4j-2.12.2-bin.tar
 ```
