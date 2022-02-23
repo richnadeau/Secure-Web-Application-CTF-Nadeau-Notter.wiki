@@ -107,6 +107,9 @@ This scanner will print out all vulnerable log4j files and where to find them so
 
 
 # Class Demo Exploitation
+***
+This was the demonstration we did in class, it is nothing more than a proof of concept
+***
 ### Exploitation Steps
 
 On your Kali machine, download the exploit file, unzip it, and run it
