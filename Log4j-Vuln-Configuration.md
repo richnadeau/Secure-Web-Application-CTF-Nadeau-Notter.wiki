@@ -180,6 +180,8 @@ docker run -p 8080:8080 --name vulnerable-app --rm vulnerable-app
 ```
 
 ## Worked Cited
+https://github.com/kozmer/log4j-shell-poc/
+
 https://github.com/christophetd/log4shell-vulnerable-app
 
 https://shadowslayerqwerty.medium.com/creating-a-netcat-reverse-shell-without-e-89b45134de99 (Reverse Shell working with NC being weird)
