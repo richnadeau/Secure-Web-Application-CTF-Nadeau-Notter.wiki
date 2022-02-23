@@ -76,6 +76,7 @@ http://192.168.1.100:8080/
 ```
 
 You may have noticed that after running the poc.py file, starting the python server, an injection command was printed. This is what we will use to exploit the box!
+
 ![The_Payload](https://user-images.githubusercontent.com/59936853/155239908-ab6a5a5e-e7ba-4291-b3f3-02c747473bc9.PNG)
 
 Copy this command and put in the username box on the webapp:
