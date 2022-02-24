@@ -1,3 +1,33 @@
+## Vulnerability Information
+### What is Log4j?
+
+Apache’s Log4j software library used to log security and performance information.
+
+### What is the Exploit?
+
+Exploitation of Remote Code Execution (RCE) in versions 2.0-beta9 to 2.14.1. CVE-2021-44228 "JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled." (JNDI = Java Naming and Directory Interface)
+
+## Proposed Solution
+### Updating the Vulnerable Log4j Files
+The scanner reveals and locates the log4j files that are affected by this vulnerability. 
+For me this was:
+```
+[WARNING] [32 - vulnerable binary classes] /var/lib/docker/overlay2/e3d(70f60e6d4f95f00335315284
+df474535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log41-core
+-2. 14.1 gar
+
+[WARNING] [81= vulnerable binary elasses]/var/Lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284
+dF414535005315cdd82bc1c99fdofb37f815/diff/usr/Tocol/tomcat/webapps/ROOT/WEB-INF/Lib/log4j-core-2
+114-1 jar
+```
+
+We'll need to download the updated versions of the log4j vulnerabilities from Apache's website:
+
+```
+wget https://dlcdn.apache.org/logging/log4j/2.17.1/apache-log4j-2.17.1-bin.tar.gz
+```
+
+**Reference:** https://logging.apache.org/log4j/2.x/security.html
 
 ### Scanning:
 ```
