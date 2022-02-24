@@ -16,8 +16,7 @@ For me this was:
 df474535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log41-core
 -2. 14.1 gar
 
-[WARNING] [81= vulnerable binary elasses]/var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284
-dF414535005315cdd82bc1c99fdofb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log4j-core-2
+[WARNING] [81= vulnerable binary elasses]/var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log4j-core-2
 114-1 jar
 ```
 
