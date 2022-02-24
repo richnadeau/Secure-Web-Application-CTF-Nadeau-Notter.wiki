@@ -21,6 +21,7 @@ dF414535005315cdd82bc1c99fdofb37f815/diff/usr/Tocol/tomcat/webapps/ROOT/WEB-INF/
 114-1 jar
 ```
 
+Begin an SSH connection to the Ubuntu box and elevate to root.
 We'll need to download the updated versions of the log4j vulnerabilities from Apache's website:
 
 ```
