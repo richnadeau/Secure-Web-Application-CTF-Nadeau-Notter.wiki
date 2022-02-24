@@ -133,7 +133,9 @@ Notice here that java is not installed. This is because Java was never directly 
 
 ### Fixing the Vulnerabilities
 
+The fix for this is straightforward. Update the vulnerable log4j files detected by the scanner to the latest version. Were this a real tomcat server, you would also need to update the Java version. Then scan the Ubuntu machine again to confirm that the files were updated. 
 
+I encourage you to fix this vulnerability yourself. However, if you find that you could use some help I've prepared a proposed solution guide. This also includes specifics on the vulnerability so that you can learn more about it
 
 # Class Demo Exploitation
 ***
