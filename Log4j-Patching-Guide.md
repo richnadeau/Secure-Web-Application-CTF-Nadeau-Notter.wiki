@@ -16,8 +16,8 @@ For me this was:
 df474535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log41-core
 -2. 14.1 gar
 
-[WARNING] [81= vulnerable binary elasses]/var/Lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284
-dF414535005315cdd82bc1c99fdofb37f815/diff/usr/Tocol/tomcat/webapps/ROOT/WEB-INF/Lib/log4j-core-2
+[WARNING] [81= vulnerable binary elasses]/var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284
+dF414535005315cdd82bc1c99fdofb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log4j-core-2
 114-1 jar
 ```
 
@@ -25,8 +25,31 @@ Begin an SSH connection to the Ubuntu box and elevate to root.
 We'll need to download the updated versions of the log4j vulnerabilities from Apache's website:
 
 ```
+cd /tmp
 wget https://dlcdn.apache.org/logging/log4j/2.17.1/apache-log4j-2.17.1-bin.tar.gz
 ```
+
+Now unzip the file and enter the directory:
+```
+tar -xf apache-log4j-2.17.1-bin.tar.gz
+cd apache-log4j-2.17.1-bin
+ls
+```
+
+This directory contains all the update-to-date versions of every log4j jar file.
+![image](https://user-images.githubusercontent.com/59936853/155437849-4b9fc034-7f10-49e1-8da0-24aaaea11255.png)
+
+The only one that we are interested in for this fix are: `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar`
+
+Move this file to the web application subfolder which contains the vulnerable file, as revealed by the scanner:
+```
+mv log4j-core-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284
+dF414535005315cdd82bc1c99fdofb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+
+mv log4j-api-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284
+dF414535005315cdd82bc1c99fdofb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+```
+
 
 **Reference:** https://logging.apache.org/log4j/2.x/security.html
 
