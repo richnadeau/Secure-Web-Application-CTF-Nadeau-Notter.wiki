@@ -1,4 +1,9 @@
 # Exploiting Log4j Vulnerable Application
+Lab Setup:
+| Hostname  | Linux Distro | IP Address |
+| ------------- | ------------- | ------------- | 
+| Kali | Kali 2021.4  | 192.168.1.101  |
+| Ubuntu  | Ubuntu 20.04.3 | 192.168.1.100  |
 ### Configuring the Vulnerable Application
 For this I used a vulnerable web application for a tomcat server in a docker container.
 
