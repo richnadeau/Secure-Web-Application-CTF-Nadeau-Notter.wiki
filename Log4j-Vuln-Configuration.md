@@ -133,7 +133,7 @@ Notice here that java is not installed. This is because Java was never directly 
 
 ### Fixing the Vulnerabilities
 
-The fix for this is straightforward. Update the vulnerable log4j files detected by the scanner to the latest version. Were this a real tomcat server, you would also need to update the Java version. Then scan the Ubuntu machine again to confirm that the files were updated. 
+The fix for this is straightforward. Update the vulnerable log4j files detected by the scanner to the latest version. HOWEVER, were this a real tomcat server you would could just simply place the files into the web app's directory. Since this built off of a docker script it requires you to change the code. Take a look at the log4-shell-poc repostitory, unpack some files, figure out what you would need to change so that server doesn't build it with out of date jar files.
 
 I encourage you to fix this vulnerability yourself. However, if you find that you could use some help I've prepared a proposed solution guide. This also includes specifics on the vulnerability so that you can learn more about it
 
