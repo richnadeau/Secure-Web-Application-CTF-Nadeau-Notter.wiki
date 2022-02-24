@@ -84,7 +84,9 @@ Reopen the Web Application and enter the payload command:
 
 You will now notice that the exploit is no longer working:
 
-![no_exploit](https://user-images.githubusercontent.com/59936853/155445807-060526d6-9190-44d6-a3a6-a9f04a3dc0fa.png)
+![Explit_Working](https://user-images.githubusercontent.com/59936853/155448801-fdbeedd1-507e-4901-9457-9c8d1ce186da.PNG)
+
+
 
 As an bonus go ahead and log in as the admin user to make sure the website still functions properly:
 * username: admin
