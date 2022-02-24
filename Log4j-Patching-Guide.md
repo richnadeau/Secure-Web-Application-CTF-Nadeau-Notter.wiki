@@ -37,29 +37,57 @@ ls
 This directory contains all the update-to-date versions of every log4j jar file.
 ![image](https://user-images.githubusercontent.com/59936853/155437849-4b9fc034-7f10-49e1-8da0-24aaaea11255.png)
 
-The only one that we are interested in for this fix are: `log4j-core-2.17.1.jar` 
+The only one that we are interested in for this fix are: `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar` 
 
-Move this file to the web application subfolder which contains the vulnerable file, as revealed by the scanner:
+Ironically, we need to install java in order to pack up a .war file, which is a type of zip that is used by java based web applications.
 ```
-cp log4j-core-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
-
-cp log4j-api-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
-
-cd /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
-rm log4j-core-2.14.1.jar
+sudo apt install defaulty-jdk
 ```
 
-Running the scanner again will show that the vulnerability is no longer detected. 
-![image](https://user-images.githubusercontent.com/59936853/155440213-1f68e82b-0703-424f-b1ae-548d5203ad03.png)
+Navigate to the log4-shell-poc repository and enter the target folder
+```
+cd /root/log4-shell-poc/target
+```
+
+Unpack log4shell-1.0-SNAPSHOT.war. This is the vulnerable web app
+```
+unzip log4shell-1.0-SNAPSHOT.war
+```
+
+You will notice that this unzips two folders and an index.jsp. The folder of interest here is /WEB-INF/. Open this folder, then the subfolder lib.
+Now copy the log4j-core-2.17.1.jar and log4j-api-2.17.1.jar files from /tmp apache-log4j-2.17.1-bin to here and delete the 2.14.1 files
+```
+cp /tmp/apache-log4j-2.17.1-bin/log4j-core-2.17.1.jar .
+cp /tmp/apache-log4j-2.17.1-bin/log4j-api-2.17.1.jar .
+rm log4j-core-2.17.1.jar
+rm log4j-api-2.17.1.jar
+```
+
+Now return the target folder move the other .war file out into log4j-shell-poc parent folder for a moment. At this point the only thing in target/ should be: Index.jsp, WEB-INF, and META-INF. We are now going to zip these files as a .war with this command:
+```
+jar -cvf log4shell-1.0-SNAPSHOT.war *
+```
+
+Move the other .war file we moved earlier back into target/.
+
+
+Now rebuild and rerun the docker file
+![image](https://user-images.githubusercontent.com/59936853/155445465-d8abaabf-23e0-4707-8573-57325a8db0d5.png)
+
+Reopen the Web Application and enter the payload command:
+![image](https://user-images.githubusercontent.com/59936853/155445681-d5defd57-e19e-43c4-aaf8-55f1e634bf81.png)
+
+
+You will now notice that the exploit is no longer working:
+![no_exploit](https://user-images.githubusercontent.com/59936853/155445807-060526d6-9190-44d6-a3a6-a9f04a3dc0fa.png)
+
+
+Now rerun the scanner as a final confirmation:
+```
+wget https://raw.githubusercontent.com/rubo77/log4j_checker_beta/main/log4j_checker_beta.sh -q -O - | bash 
+```
+* Keep in mind that the previous docker file may appear here as well. Pay attention to the file path and the log4j file version for this reason. The scanner is built to detect any log4j files so you will see the 2.17.1 files but they will not be marked as vulnerable. 
 
 
 **Reference:** https://logging.apache.org/log4j/2.x/security.html
-
-### Scanning:
-```
-sudo -i
-apt install unzip locate
-updatedb
-wget https://raw.githubusercontent.com/rubo77/log4j_checker_beta/main/log4j_checker_beta.sh -q -O - | bash 
-```
 
