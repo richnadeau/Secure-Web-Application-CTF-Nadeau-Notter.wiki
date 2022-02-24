@@ -91,6 +91,9 @@ wget https://raw.githubusercontent.com/rubo77/log4j_checker_beta/main/log4j_chec
 ```
 * Keep in mind that the previous docker file may appear here as well. Pay attention to the file path and the log4j file version for this reason. The scanner is built to detect any log4j files so you will see the 2.17.1 files but they will not be marked as vulnerable. 
 
+In the screenshot of the scanner output below, I've highlighted in orange the exploitable version of the Web Application and highlighted the fied version in purple. Notice that the log4j file versions are different. I've also highlighted the file path so proof that these were different sessions
+![Highlights](https://user-images.githubusercontent.com/59936853/155446612-0c241815-0dc4-4aef-84a4-5e3628e131e5.png)
+
 
 **Reference:** https://logging.apache.org/log4j/2.x/security.html
 
