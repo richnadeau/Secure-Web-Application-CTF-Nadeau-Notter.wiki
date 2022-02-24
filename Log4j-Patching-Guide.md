@@ -37,14 +37,17 @@ ls
 This directory contains all the update-to-date versions of every log4j jar file.
 ![image](https://user-images.githubusercontent.com/59936853/155437849-4b9fc034-7f10-49e1-8da0-24aaaea11255.png)
 
-The only one that we are interested in for this fix are: `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar`
+The only one that we are interested in for this fix are: `log4j-core-2.17.1.jar` 
 
 Move this file to the web application subfolder which contains the vulnerable file, as revealed by the scanner:
 ```
 mv log4j-core-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
 
-mv log4j-api-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+mv log4j-api-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
 ```
+
+Running the scanner again will show that the vulnerability is no longer detected. 
+![image](https://user-images.githubusercontent.com/59936853/155440213-1f68e82b-0703-424f-b1ae-548d5203ad03.png)
 
 
 **Reference:** https://logging.apache.org/log4j/2.x/security.html
