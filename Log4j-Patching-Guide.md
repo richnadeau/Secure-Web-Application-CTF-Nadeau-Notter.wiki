@@ -72,13 +72,16 @@ Move the other .war file we moved earlier back into target/.
 
 
 Now rebuild and rerun the docker file
+
 ![image](https://user-images.githubusercontent.com/59936853/155445465-d8abaabf-23e0-4707-8573-57325a8db0d5.png)
 
 Reopen the Web Application and enter the payload command:
+
 ![image](https://user-images.githubusercontent.com/59936853/155445681-d5defd57-e19e-43c4-aaf8-55f1e634bf81.png)
 
 
 You will now notice that the exploit is no longer working:
+
 ![no_exploit](https://user-images.githubusercontent.com/59936853/155445807-060526d6-9190-44d6-a3a6-a9f04a3dc0fa.png)
 
 
