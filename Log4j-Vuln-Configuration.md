@@ -8,7 +8,7 @@
 ### Exploitable Host Setup
 To configure an exploitable host, we are going to use a docker file to install a vulnerable web application for a tomcat server on the Ubuntu box.
 
-Open an SSH connection to the Ubuntu workstation from the Kali box.
+Open an SSH connection to the Ubuntu workstation from the Kali box and elevate to root.
 
 Clone the GitHub repository to the root home folder:
 ```
