@@ -133,9 +133,9 @@ Notice here that java is not installed. This is because Java was never directly 
 
 ### Fixing the Vulnerabilities
 
-The fix for this is straightforward. Update the vulnerable log4j files detected by the scanner to the latest version. HOWEVER, were this a real tomcat server you would could just simply place the files into the web app's directory. Since this built off of a docker script it requires you to change the code. Take a look at the log4-shell-poc repostitory, unpack some files, figure out what you would need to change so that server doesn't build it with out of date jar files.
+The fix for this is straightforward. Update the vulnerable log4j files detected by the scanner to the latest version. HOWEVER, were this a real Tomcat server you would could just simply place the files into the web app's directory. Since this is built off of a docker script it requires you to change the code. Take a look at the log4-shell-poc repository, unpack some files, figure out what you would need to change so that server isn't built with out-of-date jar files.
 
-I encourage you to fix this vulnerability yourself. However, if you find that you could use some help I've prepared a proposed solution guide. This also includes specifics on the vulnerability so that you can learn more about it
+I encourage you to fix this vulnerability yourself. However, if you find that you could use some help I've prepared a [proposed solution guide](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/wiki/Log4j-Patching-Guide). This also includes specifics on the vulnerability so that you can learn more about it
 
 # Class Demo Exploitation
 ***
