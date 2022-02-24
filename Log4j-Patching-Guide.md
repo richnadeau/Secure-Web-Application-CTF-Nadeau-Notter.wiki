@@ -39,7 +39,7 @@ ls
 This directory contains all the update-to-date versions of every log4j jar file.
 ![image](https://user-images.githubusercontent.com/59936853/155437849-4b9fc034-7f10-49e1-8da0-24aaaea11255.png)
 
-The only one that we are interested in for this fix are: `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar` 
+The only files  interest for this fix are: `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar` 
 
 Ironically, we need to install java in order to pack up a .war file, which is a type of zip that is used by java based web applications.
 ```
@@ -51,7 +51,7 @@ Navigate to the log4-shell-poc repository and enter the target folder
 cd /root/log4-shell-poc/target
 ```
 
-You will see two .war files. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack log4shell-1.0-SNAPSHOT.war. This is the vulnerable web app
+You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-SNAPSHOT-all.jar`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack log4shell-1.0-SNAPSHOT.war. This is the vulnerable web app
 ```
 unzip log4shell-1.0-SNAPSHOT.war
 ```
