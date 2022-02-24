@@ -37,7 +37,7 @@ Run the file
 sudo docker run --network host log4j-shell-poc
 ```
 
-### Exploiting the Vulnerable Application
+### Attacker Setup
 Clone the GitHub repository to the Kali Box in the user home folder:
 ```
 git clone https://github.com/kozmer/log4j-shell-poc
