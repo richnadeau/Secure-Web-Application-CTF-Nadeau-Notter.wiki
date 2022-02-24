@@ -12,12 +12,14 @@ Exploitation of Remote Code Execution (RCE) in versions 2.0-beta9 to 2.14.1. CVE
 The scanner reveals and locates the log4j files that are affected by this vulnerability. 
 For me this was:
 ```
-[WARNING] [32 - vulnerable binary classes] /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log41-core
+[WARNING] [32 - vulnerable binary classes] /var/lib/docker/overlay2/ae495803dba5b7c8f1a79ceb06e221cee7745928c3d6cc7afa47b331c6e2d5f5/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log41-core
 -2. 14.1 gar
 
 [WARNING] [81= vulnerable binary elasses]/var/lib/docker/overlay2/ae495803dba5b7c8f1a79ceb06e221cee7745928c3d6cc7afa47b331c6e2d5f5/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log4j-core-2
 114-1 jar
 ```
+
+If we were using a Tomcat server that we manually configured then this would point us to where Tomcat web applications are stored. Notice: `/tomcat/webapps/`. Since we are using a sever inside of a Docker container, this information exists only to tell us what code we would need to edit to fix the exploit: `/WEB-INF/lib/log4j-core-2`. 
 
 Begin an SSH connection to the Ubuntu box and elevate to root.
 We'll need to download the updated versions of the log4j vulnerabilities from Apache's website:
@@ -49,7 +51,7 @@ Navigate to the log4-shell-poc repository and enter the target folder
 cd /root/log4-shell-poc/target
 ```
 
-Unpack log4shell-1.0-SNAPSHOT.war. This is the vulnerable web app
+You will see two .war files. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack log4shell-1.0-SNAPSHOT.war. This is the vulnerable web app
 ```
 unzip log4shell-1.0-SNAPSHOT.war
 ```
