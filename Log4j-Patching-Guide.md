@@ -12,8 +12,7 @@ Exploitation of Remote Code Execution (RCE) in versions 2.0-beta9 to 2.14.1. CVE
 The scanner reveals and locates the log4j files that are affected by this vulnerability. 
 For me this was:
 ```
-[WARNING] [32 - vulnerable binary classes] /var/lib/docker/overlay2/e3d(70f60e6d4f95f00335315284
-df474535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log41-core
+[WARNING] [32 - vulnerable binary classes] /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log41-core
 -2. 14.1 gar
 
 [WARNING] [81= vulnerable binary elasses]/var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log4j-core-2
@@ -42,11 +41,9 @@ The only one that we are interested in for this fix are: `log4j-core-2.17.1.jar`
 
 Move this file to the web application subfolder which contains the vulnerable file, as revealed by the scanner:
 ```
-mv log4j-core-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284
-dF414535005315cdd82bc1c99fdofb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+mv log4j-core-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
 
-mv log4j-api-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284
-dF414535005315cdd82bc1c99fdofb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+mv log4j-api-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
 ```
 
 
