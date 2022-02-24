@@ -53,7 +53,7 @@ Navigate to the log4-shell-poc repository and enter the target folder
 cd /root/log4-shell-poc/target
 ```
 
-You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-SNAPSHOT-all.jar`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack log4shell-1.0-SNAPSHOT.war. This is the vulnerable web app
+You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-SNAPSHOT-all.war`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack log4shell-1.0-SNAPSHOT.war. This is the vulnerable web app
 ```
 unzip log4shell-1.0-SNAPSHOT.war
 ```
@@ -72,7 +72,7 @@ Now return the target folder move the other .war file out into log4j-shell-poc p
 jar -cvf log4shell-1.0-SNAPSHOT.war *
 ```
 
-Move the other .war file we moved earlier back into target/.
+Move `marshalsec-0.0.3-SNAPSHOT-all.war` file we moved earlier back into target/.
 
 
 Now rebuild and rerun the docker file
@@ -105,7 +105,7 @@ wget https://raw.githubusercontent.com/rubo77/log4j_checker_beta/main/log4j_chec
 ```
 * Keep in mind that the previous docker file may appear here as well. Pay attention to the file path and the log4j file version for this reason. The scanner is built to detect any log4j files so you will see the 2.17.1 files but they will not be marked as vulnerable. 
 
-In the screenshot of the scanner output below, I've highlighted in orange the exploitable version of the Web Application and highlighted the fied version in purple. Notice that the log4j file versions are different. I've also highlighted the file path so proof that these were different sessions
+In the screenshot of the scanner output below, I've highlighted in orange the exploitable version of the Web Application and highlighted the update-to-date version in purple. Notice that the log4j file versions are different. I've also highlighted the file path as proof that these were different sessions
 ![Highlights](https://user-images.githubusercontent.com/59936853/155446612-0c241815-0dc4-4aef-84a4-5e3628e131e5.png)
 
 
