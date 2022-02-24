@@ -7,6 +7,8 @@ Apache’s Log4j software library used to log security and performance informati
 
 Exploitation of Remote Code Execution (RCE) in versions 2.0-beta9 to 2.14.1. CVE-2021-44228 "JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled." (JNDI = Java Naming and Directory Interface)
 
+This pertains the OWSAP Top 10 #6 - [Vulnerable and Outdated Components](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/) and # 3 - [Injection](https://owasp.org/Top10/A03_2021-Injection/)
+
 ## Proposed Solution
 ### Updating the Vulnerable Log4j Files
 The scanner reveals and locates the log4j files that are affected by this vulnerability. 
