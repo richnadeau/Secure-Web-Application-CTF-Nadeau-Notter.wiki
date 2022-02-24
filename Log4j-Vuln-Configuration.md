@@ -1,25 +1,28 @@
 # Exploiting Log4j Vulnerable Application
-Lab Setup:
+### Network
 | Hostname  | Linux Distro | IP Address |
 | ------------- | ------------- | ------------- | 
 | Kali | Kali 2021.4  | 192.168.1.101  |
 | Ubuntu  | Ubuntu 20.04.3 | 192.168.1.100  |
-### Configuring the Vulnerable Application
-For this I used a vulnerable web application for a tomcat server in a docker container.
 
-Clone the github repository to the linux workstation in the root home folder:
+### Exploitable Host Setup
+To configure an exploitable host, we are going to use a docker file to install a vulnerable web application for a tomcat server on the Ubuntu box.
+
+Open an SSH connection to the Ubuntu workstation from the Kali box.
+
+Clone the GitHub repository to the root home folder:
 ```
 git clone https://github.com/kozmer/log4j-shell-poc
 cd log4j-shell-poc
 ```
 
-Remove the file `poc.py`. This is the exploit we will use on the Kali box and is not necessary here
+Remove the file `poc.py`. This is the exploit we will use on the Kali box and it is not necessary to be on this machine.
 ```
 rm poc.py
 rm requirements.txt
 ```
 
-Set up docker
+Install docker
 ```
 sudo apt install docker.io
 ```
@@ -35,7 +38,7 @@ sudo docker run --network host log4j-shell-poc
 ```
 
 ### Exploiting the Vulnerable Application
-Clone the github repository to the Kali Box in the user home folder:
+Clone the GitHub repository to the Kali Box in the user home folder:
 ```
 git clone https://github.com/kozmer/log4j-shell-poc
 cd log4j-shell-poc
