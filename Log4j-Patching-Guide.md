@@ -41,9 +41,12 @@ The only one that we are interested in for this fix are: `log4j-core-2.17.1.jar`
 
 Move this file to the web application subfolder which contains the vulnerable file, as revealed by the scanner:
 ```
-mv log4j-core-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+cp log4j-core-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
 
-mv log4j-api-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+cp log4j-api-2.17.1.jar /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+
+cd /var/lib/docker/overlay2/e3df70f60e6d4f95f0d335a15284df414535b05315cdd82bc1c99fd0fb37f815/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+rm log4j-core-2.14.1.jar
 ```
 
 Running the scanner again will show that the vulnerability is no longer detected. 
