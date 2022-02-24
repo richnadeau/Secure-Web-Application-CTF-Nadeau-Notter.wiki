@@ -86,6 +86,13 @@ You will now notice that the exploit is no longer working:
 
 ![no_exploit](https://user-images.githubusercontent.com/59936853/155445807-060526d6-9190-44d6-a3a6-a9f04a3dc0fa.png)
 
+As an bonus go ahead and log in as the admin user to make sure the website still functions properly:
+* username: admin
+* password: password
+
+![image](https://user-images.githubusercontent.com/59936853/155447914-b3a6fa62-ea15-417c-af45-f2131dbf41ba.png)
+
+
 
 Now rerun the scanner as a final confirmation:
 ```
