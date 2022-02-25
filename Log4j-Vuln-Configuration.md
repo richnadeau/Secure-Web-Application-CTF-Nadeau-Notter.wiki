@@ -105,7 +105,7 @@ Copy this command and put in the username box on the web app:
 
 ![Username](https://user-images.githubusercontent.com/59936853/155239979-393a8b2f-d5db-458c-bed9-63a541fa3ef1.PNG)
 
-Then hit the login button and watch as the injection is detected on the Python Server and the Netcat listener intercepts the connection:
+Then hit the login button and watch as the injection redirects the connection to the LDAP server and the Netcat listener intercepts the connection:
 
 ![Explit_Working](https://user-images.githubusercontent.com/59936853/155240021-ef3db612-b00d-4540-97f6-748519a1e5b9.PNG)
 
