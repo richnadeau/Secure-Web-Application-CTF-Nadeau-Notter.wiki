@@ -91,7 +91,7 @@ nc -nvlp 9001
 ![image](https://user-images.githubusercontent.com/59936853/155434548-ff65fe65-dc35-4473-858f-9aaf11be951a.png)
 
 
-Open the web server in a the browser
+Open the web server in the browser:
 ```
 http://192.168.1.100:8080/
 ```
@@ -213,8 +213,12 @@ docker run -p 8080:8080 --name vulnerable-app --rm vulnerable-app
 ## Worked Cited
 https://github.com/kozmer/log4j-shell-poc/
 
+https://github.com/rubo77/log4j_checker_beta/
+
+***
+**Class Demo**
+
+
 https://github.com/christophetd/log4shell-vulnerable-app
 
 https://shadowslayerqwerty.medium.com/creating-a-netcat-reverse-shell-without-e-89b45134de99 (Reverse Shell working with NC being weird)
-
-https://www.makeuseof.com/a-step-by-step-guide-to-installing-apache-tomcat-linux/ 
