@@ -169,3 +169,6 @@ wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.0.53/bin/extras/tomcat-j
 mv /opt/tomcat/apache-tomcat-8.0.53/conf/logging.properties  /opt/tomcat/apache-tomcat-8.0.53/conf/logging.properties.bak
 systemctl restart tomcat
 ```
+
+*** 
+https://www.makeuseof.com/a-step-by-step-guide-to-installing-apache-tomcat-linux/ 
