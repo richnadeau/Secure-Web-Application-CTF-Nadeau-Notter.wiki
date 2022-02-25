@@ -66,8 +66,8 @@ Now copy the `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar` files from `/tmp
 ```
 cp /tmp/apache-log4j-2.17.1-bin/log4j-core-2.17.1.jar .
 cp /tmp/apache-log4j-2.17.1-bin/log4j-api-2.17.1.jar .
-rm log4j-core-2.17.1.jar
-rm log4j-api-2.17.1.jar
+rm log4j-core-2.14.1.jar
+rm log4j-api-2.14.1.jar
 ```
 
 Now return to the target folder and move `marshalsec-0.0.3-SNAPSHOT-all.war` into log4j-shell-poc parent folder temporarily. At this point the only thing in `target/` should be: Index.jsp, WEB-INF, and META-INF. We are now going to zip these files as a .war with this command:
