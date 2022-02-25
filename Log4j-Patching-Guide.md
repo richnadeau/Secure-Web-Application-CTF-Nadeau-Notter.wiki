@@ -87,7 +87,7 @@ Reopen the Web Application and enter the payload command:
 ![image](https://user-images.githubusercontent.com/59936853/155445681-d5defd57-e19e-43c4-aaf8-55f1e634bf81.png)
 
 
-You will now notice that the exploit is no longer working:
+You will now notice that the exploit is no longer working and are instead redirected to the login invalid page:
 
 
 ![no_exploit](https://user-images.githubusercontent.com/59936853/155448867-a5bd46be-e07c-4a3a-b5bc-9cf9030061f4.PNG)
