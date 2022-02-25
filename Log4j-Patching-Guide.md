@@ -5,13 +5,13 @@ Apache’s Log4j software library used to log security and performance informati
 
 ### What is the Exploit?
 
-Exploitation of Remote Code Execution (RCE) in versions 2.0-beta9 to 2.14.1. CVE-2021-44228 "JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled." (JNDI = Java Naming and Directory Interface)
+Exploitation of Remote Code Execution (RCE) in versions 2.0-beta9 to 2.14.1. [CVE-2021-44228](https://nvd.nist.gov/vuln/detail/CVE-2021-44228) "JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled." (JNDI = Java Naming and Directory Interface)
 
 This exploit is [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) and pertains the OWSAP Top 10 #6 - [Vulnerable and Outdated Components](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/) and # 3 - [Injection](https://owasp.org/Top10/A03_2021-Injection/)
 
 ## Proposed Solution
-### Updating the Vulnerable Log4j Files
-The scanner reveals and locates the log4j files that are affected by this vulnerability. 
+### Understanding the Configuration
+The scanner we ran post exploitation reveals and locates the log4j files that are affected by this vulnerability. 
 For me this was:
 ```
 [WARNING] [32 - vulnerable binary classes] /var/lib/docker/overlay2/ae495803dba5b7c8f1a79ceb06e221cee7745928c3d6cc7afa47b331c6e2d5f5/merged/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log41-core
@@ -20,10 +20,13 @@ For me this was:
 [WARNING] [81= vulnerable binary elasses]/var/lib/docker/overlay2/ae495803dba5b7c8f1a79ceb06e221cee7745928c3d6cc7afa47b331c6e2d5f5/diff/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/log4j-core-2
 114-1 jar
 ```
+* Notice: `/tomcat/webapps/`
 
-If we were using a Tomcat server that we manually configured then this would point us to where Tomcat web applications are stored. Notice: `/tomcat/webapps/`. Since we are using a sever inside of a Docker container, this information exists only to tell us what code we would need to edit to fix the exploit: `/WEB-INF/lib/log4j-core-2`. 
+In a default Tomcat configuration, `/tomcat/webapps/` is the  DocumentRoot directory, similar to `/var/www/html` in Apache. 
+Since we are using a sever inside of a Docker container, the information the scanner provides is useful only to tell us what code we would need to edit to fix the exploit: `/WEB-INF/lib/log4j-core-2`. 
 
-Begin an SSH connection to the Ubuntu box and elevate to root.
+### Updating the Vulnerable Log4j Files
+Open an SSH connection to the Ubuntu box and elevate to root.
 We'll need to download the updated versions of the log4j vulnerabilities from Apache's website:
 
 ```
@@ -31,7 +34,7 @@ cd /tmp
 wget https://dlcdn.apache.org/logging/log4j/2.17.1/apache-log4j-2.17.1-bin.tar.gz
 ```
 
-Now unzip the file and enter the directory:
+Now, unzip the file and enter the directory:
 ```
 tar -xf apache-log4j-2.17.1-bin.tar.gz
 cd apache-log4j-2.17.1-bin
@@ -41,25 +44,25 @@ ls
 This directory contains all the update-to-date versions of every log4j jar file.
 ![image](https://user-images.githubusercontent.com/59936853/155437849-4b9fc034-7f10-49e1-8da0-24aaaea11255.png)
 
-The only files  interest for this fix are: `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar` 
+The only files  interest for this fix are: `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar`. Though only the core file is vulnerable to CVE-2021-44228, it's a good idea to update **BOTH** of these files. 
 
-Ironically, we need to install java in order to pack up a .war file, which is a type of zip that is used by java based web applications.
+Next, we need to install java in order to pack up a .war file, which is a type of zip that is used by java based web applications.
 ```
 sudo apt install defaulty-jdk
 ```
 
-Navigate to the log4-shell-poc repository and enter the target folder
+Navigate to the log4-shell-poc repository and enter the target folder.
 ```
 cd /root/log4-shell-poc/target
 ```
 
-You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-SNAPSHOT-all.war`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack log4shell-1.0-SNAPSHOT.war. This is the vulnerable web app
+You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-SNAPSHOT-all.war`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack `log4shell-1.0-SNAPSHOT.war`. This is the vulnerable web application.
 ```
 unzip log4shell-1.0-SNAPSHOT.war
 ```
 
-You will notice that this unzips two folders and an index.jsp. The folder of interest here is /WEB-INF/. Open this folder, then the subfolder lib.
-Now copy the log4j-core-2.17.1.jar and log4j-api-2.17.1.jar files from /tmp apache-log4j-2.17.1-bin to here and delete the 2.14.1 files
+You will notice that this unzips two folders and an index.jsp. The folder of interest here is `WEB-INF/`. Open this folder, then the subfolder `lib/`.
+Now copy the `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar` files from `/tmp/apache-log4j-2.17.1-bin/` to here and delete the `2.14.1` files:
 ```
 cp /tmp/apache-log4j-2.17.1-bin/log4j-core-2.17.1.jar .
 cp /tmp/apache-log4j-2.17.1-bin/log4j-api-2.17.1.jar .
@@ -67,15 +70,15 @@ rm log4j-core-2.17.1.jar
 rm log4j-api-2.17.1.jar
 ```
 
-Now return the target folder move the other .war file out into log4j-shell-poc parent folder for a moment. At this point the only thing in target/ should be: Index.jsp, WEB-INF, and META-INF. We are now going to zip these files as a .war with this command:
+Now return to the target folder and move `marshalsec-0.0.3-SNAPSHOT-all.war` into log4j-shell-poc parent folder temporarily. At this point the only thing in `target/` should be: Index.jsp, WEB-INF, and META-INF. We are now going to zip these files as a .war with this command:
 ```
 jar -cvf log4shell-1.0-SNAPSHOT.war *
 ```
 
-Move `marshalsec-0.0.3-SNAPSHOT-all.war` file we moved earlier back into target/.
+Move `marshalsec-0.0.3-SNAPSHOT-all.war` file we moved earlier back into `target/`.
 
 
-Now rebuild and rerun the docker file
+Now, rebuild and rerun the docker file
 
 ![image](https://user-images.githubusercontent.com/59936853/155445465-d8abaabf-23e0-4707-8573-57325a8db0d5.png)
 
@@ -91,7 +94,7 @@ You will now notice that the exploit is no longer working:
 
 
 
-As an bonus go ahead and log in as the admin user to make sure the website still functions properly:
+Go ahead and log in as the admin user to make sure the website still functions properly:
 * username: admin
 * password: password
 
@@ -99,13 +102,13 @@ As an bonus go ahead and log in as the admin user to make sure the website still
 
 
 
-Now rerun the scanner as a final confirmation:
+Finally, rerun the scanner as a final confirmation:
 ```
 wget https://raw.githubusercontent.com/rubo77/log4j_checker_beta/main/log4j_checker_beta.sh -q -O - | bash 
 ```
-* Keep in mind that the previous docker file may appear here as well. Pay attention to the file path and the log4j file version for this reason. The scanner is built to detect any log4j files so you will see the 2.17.1 files but they will not be marked as vulnerable. 
+* Keep in mind that the previous docker file may appear here as well. Pay attention to the file path and the log4j file version for this reason. The scanner is built to detect any log4j files so you will see the `2.17.1` files but they will not be marked as vulnerable. 
 
-In the screenshot of the scanner output below, I've highlighted in orange the exploitable version of the Web Application and highlighted the update-to-date version in purple. Notice that the log4j file versions are different. I've also highlighted the file path as proof that these were different sessions
+In the screenshot of the scanner output below, I've highlighted in orange the exploitable version of the Web Application and highlighted the update-to-date version in purple. Notice that the log4j file versions are different. I've also highlighted the file path as proof that these were different sessions.
 ![Highlights](https://user-images.githubusercontent.com/59936853/155446612-0c241815-0dc4-4aef-84a4-5e3628e131e5.png)
 
 
