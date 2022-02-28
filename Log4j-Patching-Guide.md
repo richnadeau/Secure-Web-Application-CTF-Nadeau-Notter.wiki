@@ -12,7 +12,7 @@ This exploit is a lack of [Input Validation](https://cheatsheetseries.owasp.org/
 ## Proposed Solution
 ### Input Validation 
 
-The username and password fields have no input validation. This is the main point of failure with this exploitation. We were able to input anything we wanted including the malicious code. This is very easily mitigated by using the built in HTML attributes `required` and `pattern`. |
+The username and password fields have no input validation. This is the main point of failure with this exploitation. We were able to input anything we wanted including the malicious code. This is very easily mitigated by using the built in HTML attributes `required` and `pattern`.
 
 Navigate to the log4-shell-poc repository and enter the target folder.
 ```
