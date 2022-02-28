@@ -13,7 +13,18 @@ This exploit is a lack of [Input Validation](https://cheatsheetseries.owasp.org/
 ### Input Validation 
 
 The username and password fields have no input validation. This is the main point of failure with this exploitation. We were able to input anything we wanted including the malicious code. This is very easily mitigated by using the built in HTML attributes `required` and `pattern`. |
-For example, I patched the index.jsp like this:
+
+Navigate to the log4-shell-poc repository and enter the target folder.
+```
+cd /root/log4-shell-poc/target
+```
+
+You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-SNAPSHOT-all.war`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack `log4shell-1.0-SNAPSHOT.war`. This is the vulnerable web application.
+```
+unzip log4shell-1.0-SNAPSHOT.war
+```
+You will notice that this unzips two folders and an `index.jsp`. We want to edit `index.jsp`
+For example, I patched the `index.jsp` like this:
 ![fixed](https://user-images.githubusercontent.com/59936853/156055834-e4a0e317-0b1a-439c-a43d-f1ab4a08a51b.PNG)
 
 When we try to use the payload the characters are rejected and the character limit stops at 15.
@@ -59,7 +70,7 @@ The only files  interest for this fix are: `log4j-core-2.17.1.jar` and `log4j-ap
 
 Next, we need to install java in order to pack up a .war file, which is a type of zip that is used by java based web applications.
 ```
-sudo apt install defaulty-jdk
+sudo apt install default-jdk
 ```
 
 Navigate to the log4-shell-poc repository and enter the target folder.
@@ -67,12 +78,13 @@ Navigate to the log4-shell-poc repository and enter the target folder.
 cd /root/log4-shell-poc/target
 ```
 
-You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-SNAPSHOT-all.war`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack `log4shell-1.0-SNAPSHOT.war`. This is the vulnerable web application.
+Unpack `log4shell-1.0-SNAPSHOT.war`. 
+
 ```
 unzip log4shell-1.0-SNAPSHOT.war
 ```
 
-You will notice that this unzips two folders and an index.jsp. The folder of interest here is `WEB-INF/`. Open this folder, then the subfolder `lib/`.
+The folder of interest here is `WEB-INF/`. Open this folder, then the subfolder `lib/`.
 Now copy the `log4j-core-2.17.1.jar` and `log4j-api-2.17.1.jar` files from `/tmp/apache-log4j-2.17.1-bin/` to here and delete the `2.14.1` files:
 ```
 cp /tmp/apache-log4j-2.17.1-bin/log4j-core-2.17.1.jar .
