@@ -38,7 +38,8 @@ jar -cvf log4shell-1.0-SNAPSHOT.war *
 ```
 Next, remove the surplus the left over `index.jsp`, `WEB-INF/`, and `META-INF/` and return `marshalsec-0.0.3-SNAPSHOT-all.war` to this directory.
 
-Now, return to the log4j-shell-poc parent folder and rebuild and rerun the docker file.
+Now, return to the log4j-shell-poc parent folder and rebuild and rerun the docker file:
+![image](https://user-images.githubusercontent.com/59936853/155445465-d8abaabf-23e0-4707-8573-57325a8db0d5.png)
 
 Though this does resolve the issue of Input Validation, I encourage you to update the Log4j files as well. 
 
