@@ -133,7 +133,11 @@ Notice here that java is not installed. This is because Java was never directly 
 
 ### Fixing the Vulnerabilities
 
-The fix for this is straightforward. Update the vulnerable log4j files detected by the scanner to the latest version. **REMINDER:** this is Docker Container, not a traditional Tomcat server. You won't be able to just simply place the files into the web app's directory and restart the server. Since this is built off of a docker script it requires you to change the code. Take a look at the `log4-shell-poc` repository, unpack some files, use the scanner output as reference, figure out what you would need to change so that server isn't built with out-of-date jar files.
+The fix for this is straightforward. 
+
+Start by thinking about the input fields. We were able to enter `${jndi:ldap...` in the username field. Should we be able to do this?
+
+Next, update the vulnerable log4j files detected by the scanner to the latest version. **REMINDER:** this is Docker Container, not a traditional Tomcat server. You won't be able to just simply place the files into the web app's directory and restart the server. Since this is built off of a docker script it requires you to change the code. Take a look at the `log4-shell-poc` repository, unpack some files, use the scanner output as reference, figure out what you would need to change so that server isn't built with out-of-date jar files.
 
 I encourage you to fix this vulnerability yourself. However, if you find that you could use some help I've prepared a [proposed solution guide](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/wiki/Log4j-Patching-Guide). This also includes specifics on the vulnerability so that you can learn more about it.
 
