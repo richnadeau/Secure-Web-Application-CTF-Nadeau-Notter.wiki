@@ -30,7 +30,17 @@ For example, I patched the `index.jsp` like this:
 When we try to use the payload the characters are rejected and the character limit stops at 15.
 ![Refused](https://user-images.githubusercontent.com/59936853/156055839-c3dea72e-51f0-4bb7-a3c7-f74153c810cf.PNG)
 
-Here is my [patched version of Index.jsp](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/index.jsp) which you can use as a reference or download and implement into the .war file.
+Here is my [patched version of Index.jsp](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/index.jsp) which you can use as a reference or download and implement into the .war file. 
+
+When you're to pack everything up and rerun the docker file, move the `marshalsec-0.0.3-SNAPSHOT-all.war` into log4j-shell-poc parent folder temporarily and remove any other file/folder that isn't `index.jsp` or contained within `WEB-INF/` or `META-INF/`. We are now going to zip these files as a .war with this command:
+```
+jar -cvf log4shell-1.0-SNAPSHOT.war *
+```
+Next, remove the surplus the left over `index.jsp`, `WEB-INF/`, and `META-INF/` and return `marshalsec-0.0.3-SNAPSHOT-all.war` to this directory.
+
+Now, return to the log4j-shell-poc parent folder and rebuild and rerun the docker file.
+
+Though this does resolve the issue of Input Validation, I encourage you to update the Log4j files as well. 
 
 
 ### Understanding the Scans
