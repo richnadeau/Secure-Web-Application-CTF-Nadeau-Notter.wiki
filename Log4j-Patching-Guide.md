@@ -23,7 +23,7 @@ You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-
 ```
 unzip log4shell-1.0-SNAPSHOT.war
 ```
-You will notice that this unzips two folders and an `index.jsp`. We want to edit `index.jsp`
+You will notice that this unzips two folders and an `index.jsp`. We want to edit `index.jsp`.
 For example, I patched the `index.jsp` like this:
 ![fixed](https://user-images.githubusercontent.com/59936853/156055834-e4a0e317-0b1a-439c-a43d-f1ab4a08a51b.PNG)
 
