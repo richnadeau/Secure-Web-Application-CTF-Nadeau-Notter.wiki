@@ -7,10 +7,22 @@ Apache’s Log4j software library used to log security and performance informati
 
 Exploitation of Remote Code Execution (RCE) in versions 2.0-beta9 to 2.14.1. [CVE-2021-44228](https://nvd.nist.gov/vuln/detail/CVE-2021-44228) "JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled." (JNDI = Java Naming and Directory Interface)
 
-This exploit is [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) and pertains the OWSAP Top 10 #6 - [Vulnerable and Outdated Components](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/) and # 3 - [Injection](https://owasp.org/Top10/A03_2021-Injection/)
+This exploit is a lack of [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) and pertains the OWSAP Top 10 #6 - [Vulnerable and Outdated Components](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/) and # 3 - [Injection](https://owasp.org/Top10/A03_2021-Injection/)
 
 ## Proposed Solution
-### Understanding the Configuration
+### Input Validation 
+
+The username and password fields have no input validation. This is the main point of failure with this exploitation. We were able to input anything we wanted including the malicious code. This is very easily mitigated by using the built in HTML attributes `required` and `pattern`. |
+For example, I patched the index.jsp like this:
+![fixed](https://user-images.githubusercontent.com/59936853/156055834-e4a0e317-0b1a-439c-a43d-f1ab4a08a51b.PNG)
+
+When we try to use the payload the characters are rejected and the character limit stops at 15.
+![Refused](https://user-images.githubusercontent.com/59936853/156055839-c3dea72e-51f0-4bb7-a3c7-f74153c810cf.PNG)
+
+[Patched version of Index.jsp](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/index.jsp)
+
+
+### Understanding the Scans
 The scanner we ran post exploitation reveals and locates the log4j files that are affected by this vulnerability. 
 For me this was:
 ```
