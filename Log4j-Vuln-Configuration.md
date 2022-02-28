@@ -30,7 +30,7 @@ apt install docker.io
 
 Build the docker file:
 ```
-docker build -t log4j-shell-poc
+docker build -t log4j-shell-poc .
 ```
 
 Run the file:
