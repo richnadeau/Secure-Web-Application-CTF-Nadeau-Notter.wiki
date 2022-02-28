@@ -30,7 +30,7 @@ For example, I patched the `index.jsp` like this:
 When we try to use the payload the characters are rejected and the character limit stops at 15.
 ![Refused](https://user-images.githubusercontent.com/59936853/156055839-c3dea72e-51f0-4bb7-a3c7-f74153c810cf.PNG)
 
-[Patched version of Index.jsp](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/index.jsp)
+Here is my [patched version of Index.jsp](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/index.jsp) which you can use as a reference or download and implement into the .war file.
 
 
 ### Understanding the Scans
