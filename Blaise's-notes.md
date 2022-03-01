@@ -58,5 +58,7 @@ There are automated tools to help attackers find unpatched or misconfigured syst
 * A05 Security Misconfiguration -   OWASP Top 10:2021. https://owasp.org/Top10/A05_2021-Security_Misconfiguration/ Accessed 22 Jan. 2022.
 * A06 Vulnerable and Outdated Components -  OWASP Top 10:2021. https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/ Accessed 22 Jan. 2022.
 
-
-
+### Potential Web Apps
+* https://github.com/SpiderLabs/MCIR
+* https://github.com/k-tamura/easybuggy
+* https://github.com/vegabird/xvna
