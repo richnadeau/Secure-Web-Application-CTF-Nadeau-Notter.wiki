@@ -19,7 +19,7 @@ Navigate to the log4-shell-poc repository and enter the target folder:
 cd /root/log4-shell-poc/target
 ```
 
-You will see two .war files, `log4shell-1.0-SNAPSHOT.war` and `marshalsec-0.0.3-SNAPSHOT-all.war`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack `log4shell-1.0-SNAPSHOT.war`. This is the vulnerable web application.
+You will see a .war files, `log4shell-1.0-SNAPSHOT.war` and a  .jar file `marshalsec-0.0.3-SNAPSHOT-all.jar`. .war files are used for running Java Web Applications and always contain at least three things: an index.jsp, a WEB-INF folder, and META-INF folder. WEB-INF is where all the functions and libraries of a web application are stored. Unpack `log4shell-1.0-SNAPSHOT.war`. This is the vulnerable web application.
 ```
 unzip log4shell-1.0-SNAPSHOT.war
 ```
@@ -32,7 +32,7 @@ When we try to use the payload the characters are rejected and the character lim
 
 Here is my [patched version of Index.jsp](https://github.com/richnadeau/Secure-Web-Application-CTF-Nadeau-Notter/blob/main/index.jsp) which you can use as a reference or download and implement into the .war file. 
 
-When you're to pack everything up and rerun the docker file, move the `marshalsec-0.0.3-SNAPSHOT-all.war` into log4j-shell-poc parent folder temporarily and remove any other file/folder that isn't `index.jsp` or contained within `WEB-INF/` or `META-INF/`. We are now going to zip these files as a .war with this command:
+When you're to pack everything up and rerun the docker file, move the `marshalsec-0.0.3-SNAPSHOT-all.jar` into log4j-shell-poc parent folder temporarily and remove any other file/folder that isn't `index.jsp` or contained within `WEB-INF/` or `META-INF/`. We are now going to zip these files as a .war with this command:
 ```
 jar -cvf log4shell-1.0-SNAPSHOT.war *
 ```
@@ -104,12 +104,12 @@ rm log4j-core-2.14.1.jar
 rm log4j-api-2.14.1.jar
 ```
 
-Now return to the target folder and move `marshalsec-0.0.3-SNAPSHOT-all.war` into log4j-shell-poc parent folder temporarily. At this point the only thing in `target/` should be: Index.jsp, WEB-INF, and META-INF. We are now going to zip these files as a .war with this command:
+Now return to the target folder and move `marshalsec-0.0.3-SNAPSHOT-all.jar` into log4j-shell-poc parent folder temporarily. At this point the only thing in `target/` should be: Index.jsp, WEB-INF, and META-INF. We are now going to zip these files as a .war with this command:
 ```
 jar -cvf log4shell-1.0-SNAPSHOT.war *
 ```
 
-Move `marshalsec-0.0.3-SNAPSHOT-all.war` file we moved earlier back into `target/`.
+Move `marshalsec-0.0.3-SNAPSHOT-all.jar` file we moved earlier back into `target/`.
 
 
 Now, rebuild and rerun the docker file
